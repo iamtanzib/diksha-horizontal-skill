@@ -1,6 +1,12 @@
 # Horizontal pages already made (newest first)
 Append one block per delivered page. Before planning, avoid repeating a concept + motion pair from the last ~10 pages.
 
+## Diksha VO intro, Tushar episode (FULL, audio only, no camera) - 2026-11-15, v1 4K
+- First full-mode page: graphics from frame 0, no slide. One hero shape the whole way: check dot -> "founder-led sales" pill ->
+  Razor Group card -> GeneralMind card (logo swap mid-flight) -> folds to a dot -> topic card 1 of 3 -> Diksha photo inside the Quest ring
+- Crowd of person discs with speech bubbles ("everyone talks"), middle disc grows into the guest photo; Unicorn $1B+ pill from a dot
+- End card: Diksha steps out of the ring on "The Quest", ring logo stays centre, guest photo joins; per-scene soft camera pushes kept near-still at 9 %
+
 ## Tushar Notebook Page 6 "his first hires" (split, slide-out on "sometimes") - 2026-11-14, final 4K after v3
 - Candidate wheel (editor's ref): person disc at left, icon discs + label pills on an arc, picker-style rotation; young / hungry /
   generalists born on their words; "experienced guy" turns the candidate slate, baggage drops in, padlock shuts on "and"; "versus" folds
