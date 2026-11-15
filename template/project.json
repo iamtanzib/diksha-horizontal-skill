@@ -1,0 +1,19 @@
+{
+  "fps": 25,
+  "mode": "split",
+  "inputs": {
+    "dir": "..",
+    "raw": "Raw/segment.mp4",
+    "audio": null,
+    "transcript": "Transcript.json",
+    "t0": 0.0
+  },
+  "_notes": [
+    "mode: split = camera left 0-960 + graphics panel right 960-1920 (notebook pages); full = graphics cover the whole 1920x1080 frame.",
+    "inputs.dir: folder the other input paths are relative to (default: the page folder above WORK/).",
+    "raw: the editor's graded segment (4K, sequence fps, angle cuts baked in). null = no camera (full mode, audio only).",
+    "audio: a separate final audio file; null = take the voice from the raw.",
+    "transcript: srijon-word-transcript-v1 JSON (segments[].words[] word/start/end) of the episode or of this segment.",
+    "t0: the raw's frame 0 in transcript time (episode transcript: e.g. 2504.82; a transcript of the segment itself: 0)."
+  ]
+}

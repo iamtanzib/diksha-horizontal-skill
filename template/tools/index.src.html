@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <!-- Source file. Edit tools/index.src.html, then run: python -I tools/build.py -->
+    <!-- Diksha horizontal (16:9 drop-in) template. Stage = tools/layout.json rows [t, "cam"|"gfx", angle]:
+         split mode: camera left 0-960, graphics panel right 960-1920 (Tushar notebook pages, approved);
+         full mode: the graphics panel covers the whole 1920x1080 frame. One spring (SLIDE) drives panel, seam, camera box and the
+         camera reframe; tools/cam_layer.py reads FRAMING + SLIDE from this file for the 4K composite, so keep both literal. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "DM Sans Brand"; src: url("assets/fonts/DMSans_24pt-Regular.ttf"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "DM Sans Brand"; src: url("assets/fonts/DMSans_24pt-Medium.ttf"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "DM Sans Brand"; src: url("assets/fonts/DMSans_36pt-Bold.ttf"); font-weight: 700; font-style: normal; }
+      @font-face { font-family: "DM Sans Brand"; src: url("assets/fonts/DMSans_36pt-ExtraBold.ttf"); font-weight: 800; font-style: normal; }
+      @font-face { font-family: "DM Sans Brand"; src: url("assets/fonts/DMSans_36pt-MediumItalic.ttf"); font-weight: 500; font-style: italic; }
+
+      :root {
+        --bg: #f6f8fb; --dot: #d5dce8; --fg: #0f172a; --muted: #64748b; --slate: #475569; --line: #e2e8f0;
+        --accent: #2563eb; --accent-soft: #dbeafe; --accent-mid: #93c5fd;
+        --card-shadow: 0 30px 80px rgba(15, 23, 42, 0.12), 0 4px 14px rgba(15, 23, 42, 0.06);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      /* transparent all the way down: the 4K pass renders this page without the camera as an alpha layer */
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "DM Sans Brand", sans-serif; color: var(--fg); background: transparent; }
+
+      /* camera: full frame, then the left half (box + inner video both driven by the slide spring) */
+      #vbox { z-index: 1; }
+      #vin { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+      #vin video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      /* panel width = PW (960 split / 1920 full), set from the kit's VCX at load */
+      #panel { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: hidden; z-index: 2; }
+      #seam { position: absolute; left: 0; top: 0; width: 6px; height: 1080px; background: #fff; z-index: 3; box-shadow: 0 0 18px rgba(15, 23, 42, 0.22); }
+
+      #bg { position: absolute; inset: 0; background-color: var(--bg);
+        background-image: radial-gradient(var(--dot) 1.6px, transparent 1.8px); background-size: 30px 30px; background-position: 15px 15px; }
+      #bg-glow { position: absolute; left: 50%; top: 50%; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.11), rgba(37, 99, 235, 0) 65%); }
+      #bg-fade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(246, 248, 251, 0) 45%, rgba(246, 248, 251, 0.9) 92%); }
+
+      #gfx, .scene, .cam { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; }
+      .scene { overflow: hidden; }
+      .cam { transform-origin: 0 0; }
+      .shape { position: absolute; left: 0; top: 0; overflow: hidden; isolation: isolate; }
+      .w { display: inline-block; }
+      .abs { position: absolute; left: 0; top: 0; }
+      .fc { display: flex; align-items: center; justify-content: center; }
+
+      /* Lucide-style line icons (people = line icons in accent discs on notebook pages, never Memoji/emoji) */
+      svg.i, .dki svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .ttl { font-weight: 800; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+      .ttl i { font-style: italic; font-weight: 500; color: var(--accent); letter-spacing: -0.02em; }
+
+      /* card born from a dot (layBorn): the dot IS the icon disc, the white card opens around it */
+      .card { z-index: 3; background: #fff; box-shadow: var(--card-shadow); }
+      .card .disc { position: absolute; left: 0; top: 0; border-radius: 50%; background: var(--accent); color: #fff;
+        display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28); }
+      .card .dki { flex: none; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; }
+      .card .dki svg { width: 52px; height: 52px; }
+      .card .lab { position: absolute; left: 0; top: 0; width: 260px; text-align: center; font-weight: 800; font-size: 38px; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+
+      /* ===== scene CSS below ===== */
+      #h1 { font-size: 76px; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    </svg>
+    <div id="root" data-composition-id="main" data-fps="25" data-start="0" data-duration="{{D}}" data-width="1920" data-height="1080">
+      <div class="shape" id="vbox"><div id="vin">
+        <video id="v-cam" class="clip" src="assets/cam.mp4" muted playsinline data-start="0" data-duration="{{D}}" data-track-index="0"></video>
+      </div></div>
+
+      <div id="panel">
+        <div id="bg"><div id="bg-glow"></div><div id="bg-fade"></div></div>
+        <div id="gfx">
+          <section id="s1" class="clip scene" data-start="0" data-duration="{{D}}" data-track-index="2">
+            <div class="cam" id="cam">
+              <!-- ===== scene markup (demo: replace) ===== -->
+              <div class="abs" id="hP"><h1 class="ttl" id="h1"><span class="w">Demo</span> <i class="w">scene</i></h1></div>
+              <div class="shape card" id="k1">
+                <div class="disc" id="k1d"><div class="dki"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg></div></div>
+                <div class="lab" id="k1l"><span class="w">One</span> <span class="w">card</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div id="seam"></div>
+
+      <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="{{D}}" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="{{D}}" data-track-index="5" data-volume="0.8"></audio>
+    </div>
+
+    <script>
+      const DATA = __DATA__;
+      const tl = gsap.timeline({ paused: true });
+      /*__KIT__*/
+      const q = (s) => document.querySelector(s);
+
+      // ---------- stage (keep this block; cam_layer.py mirrors it for the 4K pass) ----------
+      const MODE = VCX === 960 ? "full" : "split", PW = MODE === "full" ? 1920 : 960;   // VCX is set by tools/hprep.py from project.json
+      ["#panel", "#gfx", ".scene", ".cam"].forEach((s) => document.querySelectorAll(s).forEach((e) => { e.style.width = PW + "px"; }));
+      // camera framing in the left half (split mode) at 1080p px: #vin = translate(tx, ty) scale(s), lerped from [1, 0, 0] by u.
+      // Same studio = same values (Tushar episode: guest Tushar, host Diksha). Get new ones from qa/angles.jpg (SKILL.md step 2).
+      const FRAMING = { "guest": [1.1, -510, -108], "host": [1.1, -730, -80] };
+      const SLIDE = { "win": 6.5, "wout": 8, "z": 0.9, "settle": 1.6 };
+      const ROWS = DATA.layout;                                        // [t, "cam"|"gfx", angle]
+      const KEYS = [[0, [ROWS[0][1] === "gfx" ? 1 : 0]]];
+      ROWS.slice(1).forEach(([t, k], i) => { if (k !== ROWS[i][1]) KEYS.push([T(t), [k === "gfx" ? 1 : 0], k === "gfx" ? SLIDE.win : SLIDE.wout]); });
+      const slideRaw = track(KEYS, SLIDE.win, SLIDE.z);
+      const slide = (t) => {   // snaps to the target once settled, so the tail frames are exactly full frame / exactly split
+        let k = KEYS[0]; KEYS.forEach((x) => { if (t >= x[0]) k = x; });
+        return t - k[0] > SLIDE.settle ? k[1][0] : slideRaw(t)[0];
+      };
+      const angleAt = (t) => { let a = ROWS[0][2]; ROWS.forEach(([s, , n]) => { if (t >= T(s) - 0.001 && n) a = n; }); return a; };
+      function stage(t) {
+        const u = slide(t), uc = clamp(u, 0, 1), uu = Math.max(0, u), sx = 1920 - PW * uc;
+        place(q("#panel"), sx, 0);
+        place(q("#seam"), sx - 3, 0);
+        q("#seam").style.opacity = uc > 0.01 && (MODE === "split" || uc < 0.999) ? 1 : 0;
+        setBox(q("#vbox"), [0, 0, sx, 1080, 0]);
+        const f = MODE === "split" ? FRAMING[angleAt(t)] || [1, 0, 0] : [1, 0, 0];   // full mode: camera stays full frame under the panel
+        q("#vin").style.transform = `translate(${lerp(0, f[1], uu).toFixed(2)}px, ${lerp(0, f[2], uu).toFixed(2)}px) scale(${lerp(1, f[0], uu).toFixed(4)})`;
+      }
+      const tIn = (KEYS.find((k) => k[1][0] === 1) || [0])[0];          // first slide-in
+
+      // gentle breathing of the graphics (small: everything stays >= 40 px inside the panel)
+      const reps = (per) => Math.ceil(DUR / per);
+      tl.fromTo("#gfx", { x: -6 }, { x: 6, duration: 2.9, ease: "sine.inOut", yoyo: true, repeat: reps(2.9), transformOrigin: `${VCX}px 540px` }, 0);
+      tl.fromTo("#gfx", { y: 6 }, { y: -6, duration: 2.3, ease: "sine.inOut", yoyo: true, repeat: reps(2.3) }, 0);
+      tl.fromTo("#gfx", { scale: 1 }, { scale: 1.012, duration: 3.7, ease: "sine.inOut", yoyo: true, repeat: reps(3.7) }, 0);
+      tl.fromTo("#bg-glow", { scale: 0.92, opacity: 0.8 }, { scale: 1.08, opacity: 1, duration: 4, ease: "sine.inOut", yoyo: true, repeat: reps(4) }, 0);
+
+      // ===================== scene (demo: replace; anchor every time with W()/seq(), pass the occurrence for repeated words) =====================
+      const t0 = tIn + 0.5, tDot = t0 + 0.6, tOpen = t0 + 1.2, tHov = t0 + 2.2;
+      wordsLand("#h1", [t0, t0 + 0.18]);
+      const C = [VCX, 600];
+      const kb = boxTrack([[0, [C[0], C[1], 0, 0, 0]], [tDot, [C[0] - 22, C[1] - 22, 44, 44, 22], 11], [tOpen, [C[0] - 144, C[1] - 144, 288, 288, 36], 6.5]]);
+      wordsLand("#k1l", [tOpen + 0.35, tOpen + 0.5]);
+      const cam = camSpring("#cam", [[0, [VCX, 560, 1]], [tOpen, [VCX, 570, 1.02]]]);
+
+      driver((t) => {
+        stage(t);
+        place(q("#hP"), VCX - q("#hP").offsetWidth / 2, 300);
+        const h = hoverK([[tHov, DUR + 1]], t), b0 = kb(t), b = growBox(b0, h * 0.045 * Math.min(b0[2], b0[3]));
+        setBox(q("#k1"), b);
+        const P = layBorn(q("#k1"), q("#k1d"), q("#k1l"), b);
+        if (P >= 0.15) q("#k1").style.background = `rgb(${[255, 255, 255].map((v, i) => Math.round(lerp(v, [219, 234, 254][i], h))).join(",")})`;
+        q("#k1").style.opacity = b0[2] > 0.5 ? 1 : 0;
+        cam(t);
+      });
+      auditOverlaps();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "_help": [
+    "The stage: one row per change, [time in clip seconds, \"cam\" | \"gfx\", angle].",
+    "cam = camera full frame (panel out). gfx = graphics in (split: right half, full: whole frame). The slide spring runs between them.",
+    "angle = who the raw shows from that time (keys of FRAMING in index.src.html). Add a row on EVERY angle cut of the raw (assets/cuts.json),",
+    "keeping the current cam/gfx state, so the split framing switches hard on the cut frame.",
+    "Put slide-in/out on a word (W(word) - 0.1, frame-snapped) and never within 1.6 s of an angle cut (the slide frames are re-rendered per frame)."
+  ],
+  "layout": [
+    [0, "cam", "guest"],
+    [0.5, "gfx", "guest"]
+  ]
+}
