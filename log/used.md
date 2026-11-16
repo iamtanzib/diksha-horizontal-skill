@@ -1,6 +1,17 @@
 # Horizontal pages already made (newest first)
 Append one block per delivered page. Before planning, avoid repeating a concept + motion pair from the last ~10 pages.
 
+## Diksha VO intro, Tushar episode - Fable 5.2 concept "one canvas" (FULL, audio only) - 2026-11-16, v1 4K (not yet reviewed)
+- Built after the editor rejected both earlier intro versions ("2019 whiteboard", slideshow, not premium). No dot grid, no icon-disc cards
+- Tilted marquee wall of content cards with the phrase highlighted ("everyone talks"); the headline's full stop grows into the guest portrait;
+  the phrase travels up as a kicker and gets ticked on "do it"; co-founders = initials discs (editor: no co-founder faces)
+- Company cards dealt from behind the portrait: Razor (logo -> $1B+ counter + chart + Unicorn pill -> chip), GeneralMind (logo -> real product
+  window on a cursor click -> chip); portrait + chips become a guest header
+- Diksha's cursor (arrow + photo badge) drags out three Figma-style frames on the topic phrases (route, bars, people picks); on "I am Diksha"
+  the badge grows into her portrait; Quest ring draws itself with a conic mask; brand gradient rings; slow camera push through the silence
+- Gotchas: swapIn applies opacity 0 at load (a logo that must show first needs its own element); near-still was 23 % until camera re-aim keys
+  + bigger breathing (6 %); wall cards need data-layout-allow-overlap
+
 ## Diksha VO intro, Tushar episode (FULL, audio only, no camera) - 2026-11-15, v1 4K
 - First full-mode page: graphics from frame 0, no slide. One hero shape the whole way: check dot -> "founder-led sales" pill ->
   Razor Group card -> GeneralMind card (logo swap mid-flight) -> folds to a dot -> topic card 1 of 3 -> Diksha photo inside the Quest ring
