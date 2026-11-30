@@ -1,6 +1,14 @@
 # Horizontal pages already made (newest first)
 Append one block per delivered page. Before planning, avoid repeating a concept + motion pair from the last ~10 pages.
 
+## Diksha VO intro, Shawn episode (FULL, audio only) - 2026-11-30, v1 1080p draft (not yet reviewed)
+- Dot -> Shawn photo + name -> header; month track with a pill riding the tip; 3 square app cards fold + merge into a "$0 revenue" card
+- Revenue card -> real YouTube channel page (8 oldest uploads, real <500 views, marker sweeps); portrait/name travel as shared elements
+- Page folds into the real 20K video card, 200K card born beside it, counters + one shake, hover-preview cuts 3 real frames of the video
+- 200K card -> evening "YouTube" block in a 9-5 calendar; work blocks fold into dots -> topic chips; Gemini chip -> grid of real hits
+  -> skill card -> real episode screen share; Diksha portrait born on "me"
+- Gotcha: content swapped out before the next shape's content = blank-card frames on 4 morphs; swap the new content in mid-flight
+
 ## Diksha VO intro, Tushar episode - Fable 5.2 concept "one canvas" (FULL, audio only) - 2026-11-16, v1 4K (not yet reviewed)
 - Built after the editor rejected both earlier intro versions ("2019 whiteboard", slideshow, not premium). No dot grid, no icon-disc cards
 - Tilted marquee wall of content cards with the phrase highlighted ("everyone talks"); the headline's full stop grows into the guest portrait;
