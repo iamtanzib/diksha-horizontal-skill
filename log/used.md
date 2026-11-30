@@ -1,7 +1,16 @@
 # Horizontal pages already made (newest first)
 Append one block per delivered page. Before planning, avoid repeating a concept + motion pair from the last ~10 pages.
 
-## Diksha VO intro, Shawn episode (FULL, audio only) - 2026-11-30, v1 1080p draft (not yet reviewed)
+## Diksha VO intro, Shawn episode v2 (FULL, audio only) - 2026-12-01, 1080p draft after v1 was rejected
+- Editor on v1: "you just slapped the Tushar animations on it" - a new episode needs its own concept, not the dot -> card chain again
+- Cut-out guest (macOS Vision from the episode raw) on a halo, giant name typed BEHIND him, focus brackets snap on the face
+- Calendar card (month flip + day fill) -> balance-style revenue card; camera SCROLLS one world: YouTube grid -> tile big + kinetic
+  "Under 500 views." -> tilted 3D watch pages with real frames + counters -> channel-header profile card
+- Camera dive -> 3D thumbnail tunnel (40 real thumbs, perspective, z-index by depth) -> Gemini hits snap into a mosaic -> skill file
+  download card -> real episode call window (screen share + both webcams as root-level <video> overlay following the tile rects)
+- Gotcha: <video> inside the timed section fails lint (video_nested_in_timed_element)
+
+## Diksha VO intro, Shawn episode (FULL, audio only) - 2026-11-30, v1 1080p draft (REJECTED: too close to Tushar)
 - Dot -> Shawn photo + name -> header; month track with a pill riding the tip; 3 square app cards fold + merge into a "$0 revenue" card
 - Revenue card -> real YouTube channel page (8 oldest uploads, real <500 views, marker sweeps); portrait/name travel as shared elements
 - Page folds into the real 20K video card, 200K card born beside it, counters + one shake, hover-preview cuts 3 real frames of the video
