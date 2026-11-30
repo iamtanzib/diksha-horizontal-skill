@@ -91,3 +91,11 @@ full mid-render). Then 5-8 lines in `log/used.md` (newest first, + `python3 ~/.c
 ## Cost discipline
 diksha-clip's table and rules apply: phase sessions, chained shell steps, <= 3 images per round (angles sheet, panel sheet, strips),
 read by section, decide once in the plan, no research. The 4K pass is two background commands - never debug it in context.
+
+## Editable in Cutroom (so the editor can change it by hand)
+Cutroom opens this HyperFrames code as layers the editor moves, retypes and re-times, and writes those edits back into the code. Keep it editable; it costs nothing extra:
+- Give every element that shows, moves or holds text an `id`; put timed blocks on `class="clip" data-start data-duration`.
+- Animate with GSAP calls on the main timeline with literal values where you can: `tl.to("#id", { y: 0, duration: 0.6, ease: "power2.out" }, 1.2)` (a number for the position, not a computed one).
+- One plain text per element (no mixed child tags) for anything the editor may retype.
+- Keep `crEase(...)` eases and the `<script data-cutroom="ease">` helper if present: they are curves the editor set in the graph editor.
+- Read "Human edits (keep these)" in HANDOFF.md and keep those values unless a note asks to change them.
